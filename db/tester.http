@@ -1,0 +1,142 @@
+###Get Service Document - Contains the entity set of the entire service
+
+http://localhost:4004/odata/v4/CatalogService 
+
+###Service Metadata Document - entities and their respective properties
+
+http://localhost:4004/odata/v4/CatalogService/$metadata 
+
+###Get all the employee data in the json format
+
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$format=json 
+
+###Get data chunk by chunk(Skiping firs 2 records and getting next 5 records)
+
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$skip=2&$top=5
+
+###Filter data
+
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$filter=bankName eq 'My Bank of New York'
+
+###Pattern based Filter
+
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$filter=contains(nameFirst,'Su')
+
+###Get the total records
+
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/$count
+
+###Get the records with minimal dataset
+
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$select= ID,nameFirst,email
+
+###Get the employee data by Key
+
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/02BD2137-0890-1EEA-A6C2-BB55C19787FB
+
+###Insert the new employee data into DB
+
+POST http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+Content-Type: application/json
+
+{
+        "nameFirst": "Seimaa",
+        "nameMiddle": "Pratik",
+        "nameLast": "Rawat",
+        "nameInitials": "Seim",
+        "sex": "F",
+        "language": "Hindi",
+        "phoneNumber": "9876466658",
+        "email": "Seima.Rawat67@demo.com",
+        "loginName": "SeimaRaw",
+        "Currency_code": "EUR",
+        "salaryAmount": 70000,
+        "accountNumber": "5678909876",
+        "bankId": "86543689765",
+        "bankName": "BOI"
+
+}
+
+###Change the employee record
+
+PATCH http://localhost:4004/odata/v4/CatalogService/EmployeeSet/bf1fbd4b-9cc3-4128-85a4-5aafd03a0a37
+Content-Type: application/json
+
+{
+        "Currency_code": "USD",
+        "salaryAmount": 15000
+        
+}
+
+###Remove the employee record
+
+DELETE http://localhost:4004/odata/v4/CatalogService/EmployeeSet/bb846f9e-7192-41aa-8503-32522c6e9c28
+
+###Get all POs
+
+http://localhost:4004/odata/v4/CatalogService/POs
+
+###Get Single PO
+
+http://localhost:4004/odata/v4/CatalogService/POs/74867AD200E41EDBA5D8B0C98DC28052
+
+###Load dependent data for PO
+
+http://localhost:4004/odata/v4/CatalogService/POs/74867AD200E41EDBA5D8B0C98DC28052/Items
+
+###Load PO and its dependent items data
+http://localhost:4004/odata/v4/CatalogService/POs/74867AD200E41EDBA5D8B0C98DC28052?$expand=Items
+
+###Getting data from CDS view entity
+
+http://localhost:4004/odata/v4/CatalogService/ProductCDS/74867AD200E41EDBA5D8B06B26EB4052?$expand=To_Items
+
+###Calling Boost Action
+
+POST http://localhost:4004/odata/v4/CatalogService/POs('74867AD200E41EDBA5D8B0C98DC28052')/CatalogService.boost
+Content-Type: application/json
+
+{}
+
+###calling non-instance function
+ http://localhost:4004/odata/v4/CatalogService/GetLargestPO()
+ 
+
+###Generic Handler
+ 
+PATCH http://localhost:4004/odata/v4/CatalogService/EmployeeSet/bf1fbd4b-9cc3-4128-85a4-5aafd03a0a37
+Content-Type: application/json
+
+{
+"Currency_code": "USD",
+"salaryAmount": 1500000
+}
+
+
+###Read Custom entity
+http://localhost:4004/odata/v4/MyService/ReadEmployeeSet
+
+###Entity capabilities
+POST http://localhost:4004/odata/v4/MyService/ReadEmployeeSet
+Content-Type: application/json
+
+{
+        "nameFirst": "Seimaa",
+        "nameMiddle": "Pratik",
+        "nameLast": "Rawat",
+        "nameInitials": "Seim",
+        "sex": "F",
+        "language": "Hindi",
+        "phoneNumber": "9876466658",
+        "email": "Seima.Rawat67@demo.com",
+        "loginName": "SeimaRaw",
+        "Currency_code": "EUR",
+        "salaryAmount": 70000,
+        "accountNumber": "5678909876",
+        "bankId": "86543689765",
+        "bankName": "BOI"
+
+}
+
+
+
